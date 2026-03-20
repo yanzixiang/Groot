@@ -1,6 +1,7 @@
-#include "ConnectionStyle.hpp"
+﻿#include "ConnectionStyle.hpp"
 
 #include <iostream>
+#include <random>
 
 #include <QtCore/QFile>
 #include <QtCore/QJsonDocument>
@@ -166,8 +167,9 @@ normalColor(QString typeId) const
 
   std::size_t const hue_range = 0xFF;
 
-  qsrand(hash);
-  std::size_t hue = qrand() % hue_range;
+  std::mt19937 rng(hash);
+  std::uniform_int_distribution<std::size_t> dist_hue(0, hue_range - 1);
+  std::size_t hue = dist_hue(rng);
 
   std::size_t sat = 120 + hash % 129;
 

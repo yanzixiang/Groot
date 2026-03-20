@@ -1,4 +1,4 @@
-#include "sidepanel_editor.h"
+﻿#include "sidepanel_editor.h"
 #include "ui_sidepanel_editor.h"
 #include "custom_node_dialog.h"
 #include "utils.h"
@@ -299,7 +299,7 @@ void SidepanelEditor::on_buttonUpload_clicked()
     QFile file(fileName);
     if (file.open(QIODevice::WriteOnly)) {
         QTextStream stream(&file);
-        stream << doc.toString(4) << endl;
+        stream << doc.toString(4) << Qt::endl;
     }
 
     directory_path = QFileInfo(fileName).absolutePath();

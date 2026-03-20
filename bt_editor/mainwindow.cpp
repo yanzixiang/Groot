@@ -1,4 +1,4 @@
-#include "mainwindow.h"
+﻿#include "mainwindow.h"
 #include "ui_mainwindow.h"
 
 #include <QDebug>
@@ -12,7 +12,7 @@
 #include <QToolButton>
 #include <QWidgetAction>
 #include <QTreeWidgetItem>
-#include <QSvgWidget>
+#include <QtSvgWidgets/QSvgWidget>
 #include <QShortcut>
 #include <QTabBar>
 #include <QXmlStreamWriter>
@@ -133,7 +133,7 @@ MainWindow::MainWindow(GraphicMode initial_mode,
 
     dynamic_cast<QVBoxLayout*>(ui->leftFrame->layout())->setStretch(1,1);
 
-    auto arrange_shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_A), this);
+    auto arrange_shortcut = new QShortcut(QKeySequence("Ctrl+A"), this);
 
     connect( arrange_shortcut, &QShortcut::activated,
             this,   &MainWindow::onAutoArrange  );
@@ -141,13 +141,13 @@ MainWindow::MainWindow(GraphicMode initial_mode,
     ui->splitter->setStretchFactor(0, 1);
     ui->splitter->setStretchFactor(1, 4);
 
-    QShortcut* undo_shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_Z), this);
+    QShortcut* undo_shortcut = new QShortcut(QKeySequence("Ctrl+Z"), this);
     connect( undo_shortcut, &QShortcut::activated, this, &MainWindow::onUndoInvoked );
 
-    QShortcut* redo_shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::SHIFT + Qt::Key_Z), this);
+    QShortcut* redo_shortcut = new QShortcut(QKeySequence("Ctrl+Shift+Z"), this);
     connect( redo_shortcut, &QShortcut::activated, this, &MainWindow::onRedoInvoked );
 
-    QShortcut* save_shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_S), this);
+    QShortcut* save_shortcut = new QShortcut(QKeySequence("Ctrl+S"), this);
 
     connect( _editor_widget, &SidepanelEditor::nodeModelEdited,
             this, &MainWindow::onTreeNodeEdited);

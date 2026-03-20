@@ -1,4 +1,4 @@
-#include "startup_dialog.h"
+﻿#include "startup_dialog.h"
 #include "ui_startup_dialog.h"
 
 #include <QTime>
@@ -6,7 +6,7 @@
 #include <QShortcut>
 #include <QSvgRenderer>
 #include <QImage>
-#include <QSvgWidget>
+#include <QtSvgWidgets/QSvgWidget>
 
 StartupDialog::StartupDialog(QWidget *parent) :
     QDialog(parent),
@@ -26,7 +26,7 @@ StartupDialog::StartupDialog(QWidget *parent) :
 
     updateCurrentMode();
 
-    QShortcut* close_shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_C), this);
+    QShortcut* close_shortcut = new QShortcut(QKeySequence("Ctrl+C"), this);
     connect( close_shortcut, &QShortcut::activated, this, &QDialog::reject );
 
 #ifndef ZMQ_FOUND
